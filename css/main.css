@@ -71,6 +71,10 @@ header {
   display: none;
 }
 
+#menu-toggle-mobile-icon {
+  display: none;
+}
+
 /* Menu Items */
 nav[id="menu-sect"] {
   grid-area: menu;
@@ -224,6 +228,7 @@ footer > a {
   }
 
   #menu-toggle-mobile-icon {
+    display: block;
     font-size: 10rem;
   }
 

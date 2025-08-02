@@ -19,15 +19,17 @@ function domLoadHandler() {
 
   document.getElementById("menu-toggle-mobile-but").addEventListener("click", menuMobileHandler);
   document.getElementById("style-toggle-but").addEventListener("click", styleButHandler)
-  
+  let mobileView = window.matchMedia("screen and (max-width: 1750px)") 
+  mobileView.addEventListener("change", viewChange);
 }
 
 function menuSectHandler(event) {
   // If the button that caused the event already is presented, do nothing
   let eventButton = event.srcElement;
   let mobileView = document.getElementById("menu-toggle-mobile-icon");
+  let isMobile = window.getComputedStyle(mobileView, null).getPropertyValue("display") != "none";
 
-  if (mobileView.style["display"] != "none") {
+  if (isMobile) {
     mobileView.innerText = "O";
     document.getElementById("menu-sect").style["display"] = "none";
 
@@ -36,7 +38,6 @@ function menuSectHandler(event) {
     layout.classList.remove("layout-menu");
     let mainSect = document.getElementsByTagName("main");
     mainSect[0].style["display"] = "block";
-
   }
 
   if (eventButton === prevMenuButton) {
@@ -96,3 +97,21 @@ function styleButHandler(event) {
 
 }
 
+function viewChange(isMobile) {
+  let menu = document.getElementById("menu-sect");
+  let layout = document.getElementById("layout-page");
+
+  if (isMobile.matches) {
+    menu.style["display"] = "none";
+  }
+  else {
+    menu.style["display"] = "block";
+
+    if (layout.classList.contains("layout-menu")) {
+      document.getElementById("menu-toggle-mobile-icon").innerText = "O";
+      layout.classList.remove("layout-menu");
+      layout.classList.add("layout-main");
+      document.getElementsByTagName("main")[0].style.display = "block";
+    }
+  }
+}
